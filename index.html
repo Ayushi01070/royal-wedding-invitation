@@ -511,16 +511,18 @@
   }
   .bless-chip:hover { background: var(--gold); color: var(--red-deep); transform: translateY(-2px); }
 
-  /* Scalloped Mughal Mehraab Invitation Cards (Single Column One-by-One) */
+  /* Scalloped Mughal Mehraab Invitation Cards (Sticky Overlap Stack on Scroll) */
   .mehraab-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 28vh;
     max-width: 420px;
     margin: 2rem auto 0;
+    padding-bottom: 12vh;
   }
   .mehraab-outer {
-    position: relative;
+    position: sticky;
+    top: 86px;
     border-radius: 24px;
     padding: 20px;
     background:
@@ -530,6 +532,11 @@
     box-shadow: 0 22px 48px rgba(24,2,6,0.45);
     overflow: hidden;
   }
+  .mehraab-outer:nth-child(1) { z-index: 1; top: 82px; }
+  .mehraab-outer:nth-child(2) { z-index: 2; top: 92px; }
+  .mehraab-outer:nth-child(3) { z-index: 3; top: 102px; }
+  .mehraab-outer:nth-child(4) { z-index: 4; top: 112px; }
+  .mehraab-outer:nth-child(5) { z-index: 5; top: 122px; }
   .mehraab-outer::before, .mehraab-outer::after {
     content: "✿";
     position: absolute; font-size: 2.8rem; line-height: 1;
