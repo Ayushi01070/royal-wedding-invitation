@@ -4,6 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Royal Wedding Invitation</title>
+<meta property="og:title" content="Royal Wedding Invitation 💍" />
+<meta property="og:description" content="With the blessings of our families, we warmly invite you to celebrate our wedding ceremony — 30 November 2027, Ahmedabad." />
+<meta property="og:image" content="https://ayushi01070.github.io/royal-wedding-invitation/assets/images/photo1.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:url" content="https://ayushi01070.github.io/royal-wedding-invitation/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Royal Wedding Invitation 💍" />
+<meta name="twitter:description" content="You are cordially invited to celebrate our wedding ceremony — 30 November 2027, Ahmedabad." />
+<meta name="twitter:image" content="https://ayushi01070.github.io/royal-wedding-invitation/assets/images/photo1.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -511,18 +521,18 @@
   }
   .bless-chip:hover { background: var(--gold); color: var(--red-deep); transform: translateY(-2px); }
 
-  /* Scalloped Mughal Mehraab Invitation Cards (Sticky Overlap Stack on Scroll) */
+  /* Scalloped Mughal Mehraab Invitation Cards (Sticky Overlap & Fade-Out Stack on Scroll) */
   .mehraab-grid {
     display: flex;
     flex-direction: column;
-    gap: 28vh;
+    gap: 36vh;
     max-width: 420px;
     margin: 2rem auto 0;
-    padding-bottom: 12vh;
+    padding-bottom: 10vh;
   }
   .mehraab-outer {
     position: sticky;
-    top: 86px;
+    top: 82px;
     border-radius: 24px;
     padding: 20px;
     background:
@@ -531,12 +541,15 @@
     border: 2px solid var(--gold);
     box-shadow: 0 22px 48px rgba(24,2,6,0.45);
     overflow: hidden;
+    transform-origin: center top;
+    will-change: transform, opacity;
+    transition: transform 0.12s linear, opacity 0.12s linear;
   }
-  .mehraab-outer:nth-child(1) { z-index: 1; top: 82px; }
-  .mehraab-outer:nth-child(2) { z-index: 2; top: 92px; }
-  .mehraab-outer:nth-child(3) { z-index: 3; top: 102px; }
-  .mehraab-outer:nth-child(4) { z-index: 4; top: 112px; }
-  .mehraab-outer:nth-child(5) { z-index: 5; top: 122px; }
+  .mehraab-outer:nth-child(1) { z-index: 1; }
+  .mehraab-outer:nth-child(2) { z-index: 2; }
+  .mehraab-outer:nth-child(3) { z-index: 3; }
+  .mehraab-outer:nth-child(4) { z-index: 4; }
+  .mehraab-outer:nth-child(5) { z-index: 5; }
   .mehraab-outer::before, .mehraab-outer::after {
     content: "✿";
     position: absolute; font-size: 2.8rem; line-height: 1;
@@ -1097,14 +1110,29 @@
     dateBox.classList.remove('revealed');
   });
 
-  // Scroll Progress Bar + Rotating Mandala (Single Royal Red Background)
+  // Scroll Progress Bar + Rotating Mandala + Sticky Event Overlap & Fade-Out
   const bgMandala = document.getElementById('bg-mandala');
+  const eventStackCards = Array.from(document.querySelectorAll('#events .mehraab-outer'));
   window.addEventListener('scroll', () => {
     const sc = document.documentElement.scrollTop;
     const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     document.getElementById('scroll-progress').style.width = (h > 0 ? (sc / h) * 100 : 0) + '%';
     bgMandala.style.transform = `translate(-50%, -50%) rotate(${(sc * 0.08).toFixed(2)}deg)`;
-  });
+
+    eventStackCards.forEach((card, idx) => {
+      const next = eventStackCards[idx + 1];
+      if (!next) { card.style.transform = 'scale(1)'; card.style.opacity = '1'; return; }
+      const nextRect = next.getBoundingClientRect();
+      const pinTop = 82;
+      const dist = nextRect.top - pinTop;
+      const fadeStart = 320;
+      const progress = Math.max(0, Math.min(1, 1 - dist / fadeStart));
+      const scale = 1 - progress * 0.08;
+      const opacity = 1 - progress;
+      card.style.transform = `scale(${scale.toFixed(3)})`;
+      card.style.opacity = opacity.toFixed(3);
+    });
+  }, { passive: true });
 
   // Live Countdown
   const target = new Date('2027-11-30T16:00:00+05:30').getTime();
